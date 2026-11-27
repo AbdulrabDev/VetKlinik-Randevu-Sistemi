@@ -1,7 +1,7 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
 - **Öğrenci 1:** `B221200563` - `Abdulrab Abdulrab`
-- **Öğrenci 2:** `OGRENCI_NO_2` - `AD SOYAD 2`
+- **Öğrenci 2:** `B231200553` - `Beyan Srouji`
 - **GitHub:** `https://github.com/AbdulrabDev/VetKlinik-Randevu-Sistemi`
 
 ## Proje Hakkında

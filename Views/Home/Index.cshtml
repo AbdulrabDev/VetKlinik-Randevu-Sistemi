@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Ana Sayfa"; }
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h1 class="display-6">🐾 Veteriner Kliniği Randevu ve Hasta Takip Sistemi</h1>
+    <p class="lead">Evcil dostlarınız için online randevu alın, aşı takvimini ve muayene geçmişini takip edin.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-success btn-lg me-2" asp-controller="Randevular" asp-action="Index">Randevularım</a>
+        <a class="btn btn-outline-success btn-lg" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlarım</a>
+    }
+    else
+    {
+        <a class="btn btn-success btn-lg me-2" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
+        <a class="btn btn-outline-success btn-lg" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+    }
+</div>

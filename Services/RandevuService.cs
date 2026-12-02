@@ -245,3 +245,5 @@ public class RandevuService : IRandevuService
             .OrderByDescending(x => x.Ciro).ToList();
     }
 }
+
+0

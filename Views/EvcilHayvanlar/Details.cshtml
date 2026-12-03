@@ -1,0 +1,42 @@
+@model EvcilHayvan
+@{ ViewData["Title"] = Model.Ad; }
+<div class="d-flex justify-content-between mb-3"><h2>@Model.Ad</h2><a class="btn btn-secondary" asp-action="Index">Listeye dön</a></div>
+<div class="row">
+    <div class="col-md-3 mb-3">
+        @if (Model.FotoYolu != null) { <img src="@Model.FotoYolu" alt="@Model.Ad" class="img-fluid rounded" /> } else { <div class="display-1 text-center">🐾</div> }
+    </div>
+    <div class="col-md-9">
+        <dl class="row">
+            <dt class="col-sm-3">Tür / Irk</dt><dd class="col-sm-9">@Model.Tur / @Model.Irk</dd>
+            <dt class="col-sm-3">Doğum Tarihi</dt><dd class="col-sm-9">@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+            <dt class="col-sm-3">Kilo</dt><dd class="col-sm-9">@Model.Kilo kg</dd>
+            <dt class="col-sm-3">Sahip</dt><dd class="col-sm-9">@Model.Sahip?.AdSoyad</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between mt-3"><h4>Aşı Kayıtları</h4><a class="btn btn-sm btn-outline-secondary" asp-controller="AsiKayitlari" asp-action="Index" asp-route-hayvanId="@Model.Id">Aşıları Yönet</a></div>
+<table class="table table-sm bg-white">
+    <thead><tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model.AsiKayitlari.OrderByDescending(x => x.YapilmaTarihi))
+    {
+        <tr><td>@a.AsiAdi</td><td>@a.YapilmaTarihi.ToString("dd.MM.yyyy")</td><td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td></tr>
+    }
+    @if (!Model.AsiKayitlari.Any()) { <tr><td colspan="3" class="text-muted">Aşı kaydı yok.</td></tr> }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Randevu ve Muayene Geçmişi</h4>
+<table class="table table-sm bg-white">
+    <thead><tr><th>Tarih</th><th>Hizmet</th><th>Veteriner</th><th>Durum</th><th>Muayene Notu</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Randevular.OrderByDescending(x => x.Baslangic))
+    {
+        var d = r.Durum.ToString();
+        <tr><td><a asp-controller="Randevular" asp-action="Detay" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td><td>@r.Hizmet.Ad</td><td>@r.Veteriner.AdSoyad</td>
+            <td><span class="badge text-bg-@TrFormat.DurumRenk(d)">@TrFormat.DurumAdi(d)</span></td><td>@r.MuayeneNotu</td></tr>
+    }
+    @if (!Model.Randevular.Any()) { <tr><td colspan="5" class="text-muted">Randevu yok.</td></tr> }
+    </tbody>
+</table>

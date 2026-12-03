@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
+using VetKlinik.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,10 +40,26 @@ builder.Services.ConfigureApplicationCookie(o =>
     };
 });
 
+// MCP ucu için Bearer token ile kimlik doğrulama
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpTokenHandler>(McpTokenHandler.SemaAdi, _ => { });
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("McpPolicy", p => p.AddAuthenticationSchemes(McpTokenHandler.SemaAdi).RequireAuthenticatedUser());
+
+// İş kuralları servis katmanında (MVC + API + MCP ortak kullanır)
+builder.Services.AddScoped<IRandevuService, RandevuService>();
+builder.Services.AddScoped<IAsiService, AsiService>();
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddControllersWithViews(o =>
     o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    await SeedData.InitializeAsync(scope.ServiceProvider);
+}
 
 if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");

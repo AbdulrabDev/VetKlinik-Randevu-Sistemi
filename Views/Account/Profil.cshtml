@@ -1,0 +1,21 @@
+@model ApplicationUser
+@{ ViewData["Title"] = "Profil"; }
+<h2>Profil</h2>
+<dl class="row">
+    <dt class="col-sm-3">Ad Soyad</dt><dd class="col-sm-9">@Model.AdSoyad</dd>
+    <dt class="col-sm-3">E-posta</dt><dd class="col-sm-9">@Model.Email</dd>
+</dl>
+
+<div class="card"><div class="card-body">
+    <h5>MCP Erişim Anahtarı</h5>
+    <p class="text-muted">Yapay zekâ asistanınız (Claude Desktop, VS Code, MCP Inspector) <code>/mcp</code> adresine bu anahtarla bağlanır ve yalnızca sizin verinize erişir.
+        Yeni anahtar üretirseniz eskisi geçersiz olur.</p>
+    @if (TempData["Token"] != null)
+    {
+        <div class="alert alert-warning">
+            Anahtarınız (yalnızca bir kez gösterilir, şimdi kopyalayın):<br />
+            <code class="user-select-all">@TempData["Token"]</code>
+        </div>
+    }
+    <form asp-action="TokenUret" method="post"><button class="btn btn-outline-success">Yeni anahtar üret</button></form>
+</div></div>

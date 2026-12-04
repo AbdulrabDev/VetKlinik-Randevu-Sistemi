@@ -1,0 +1,20 @@
+@model EvcilHayvan
+@{ ViewData["Title"] = Model.Ad + " - Aşı Kayıtları"; }
+<div class="d-flex justify-content-between mb-3"><h2>@Model.Ad - Aşı Kayıtları</h2>
+    <div><a class="btn btn-success" asp-action="Create" asp-route-hayvanId="@Model.Id">Yeni Aşı Kaydı</a>
+    <a class="btn btn-secondary" asp-controller="EvcilHayvanlar" asp-action="Details" asp-route-id="@Model.Id">Geri</a></div></div>
+<table class="table table-striped bg-white align-middle">
+    <thead><tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var a in Model.AsiKayitlari.OrderByDescending(x => x.YapilmaTarihi))
+    {
+        <tr><td>@a.AsiAdi</td><td>@a.YapilmaTarihi.ToString("dd.MM.yyyy")</td>
+            <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@a.Id">Düzenle</a>
+                <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline" onsubmit="return confirm('Kayıt silinsin mi?');"><button class="btn btn-sm btn-outline-danger">Sil</button></form>
+            </td></tr>
+    }
+    @if (!Model.AsiKayitlari.Any()) { <tr><td colspan="4" class="text-muted">Aşı kaydı yok.</td></tr> }
+    </tbody>
+</table>

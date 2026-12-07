@@ -1,0 +1,18 @@
+@model Klinik
+@{ ViewData["Title"] = Model.Id == 0 ? "Yeni Klinik" : "Klinik Düzenle"; }
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" /><span asp-validation-for="Ad" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Adres" class="form-label"></label><input asp-for="Adres" class="form-control" /><span asp-validation-for="Adres" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Telefon" class="form-label"></label><input asp-for="Telefon" class="form-control" /><span asp-validation-for="Telefon" class="text-danger"></span></div>
+    <div class="row mb-3">
+        <div class="col"><label class="form-label">Açılış Saati</label>
+            <input type="time" name="AcilisSaati" class="form-control" required value="@Model.AcilisSaati.ToString("HH:mm")" /></div>
+        <div class="col"><label class="form-label">Kapanış Saati</label>
+            <input type="time" name="KapanisSaati" class="form-control" required value="@Model.KapanisSaati.ToString("HH:mm")" />
+            <span asp-validation-for="KapanisSaati" class="text-danger"></span></div>
+    </div>
+    <button class="btn btn-success">Kaydet</button> <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

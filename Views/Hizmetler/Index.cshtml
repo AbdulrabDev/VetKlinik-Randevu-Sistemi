@@ -1,0 +1,20 @@
+@model List<Hizmet>
+@{ ViewData["Title"] = "Hizmetler"; var admin = User.IsInRole("Admin"); }
+<div class="d-flex justify-content-between mb-3"><h2>Hizmetler</h2>
+    @if (admin) { <a class="btn btn-success" asp-action="Create">Yeni Hizmet</a> }</div>
+<table class="table table-striped bg-white align-middle">
+    <thead><tr><th>Hizmet</th><th>Klinik</th><th>Süre</th><th>Ücret</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var h in Model)
+    {
+        <tr><td>@h.Ad</td><td>@h.Klinik.Ad</td><td>@h.SureDakika dk</td><td>@h.Ucret.ToString("N2") TL</td>
+            <td class="text-end">
+            @if (admin)
+            {
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@h.Id">Düzenle</a>
+                <form asp-action="Delete" asp-route-id="@h.Id" method="post" class="d-inline" onsubmit="return confirm('Hizmet silinsin mi?');"><button class="btn btn-sm btn-outline-danger">Sil</button></form>
+            }
+            </td></tr>
+    }
+    </tbody>
+</table>

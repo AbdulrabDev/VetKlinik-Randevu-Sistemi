@@ -1,0 +1,12 @@
+@model Hizmet
+@{ ViewData["Title"] = Model.Id == 0 ? "Yeni Hizmet" : "Hizmet Düzenle"; }
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="KlinikId" class="form-label"></label><select asp-for="KlinikId" asp-items="ViewBag.Klinikler" class="form-select"><option value="">Seçiniz</option></select><span asp-validation-for="KlinikId" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" /><span asp-validation-for="Ad" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="SureDakika" class="form-label"></label><input asp-for="SureDakika" class="form-control" /><span asp-validation-for="SureDakika" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Ucret" class="form-label"></label><input asp-for="Ucret" class="form-control" step="0.01" /><span asp-validation-for="Ucret" class="text-danger"></span></div>
+    <button class="btn btn-success">Kaydet</button> <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

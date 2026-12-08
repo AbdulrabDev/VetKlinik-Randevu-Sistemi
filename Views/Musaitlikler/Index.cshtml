@@ -1,0 +1,16 @@
+@model List<Musaitlik>
+@{ ViewData["Title"] = "Müsaitlik"; var vet = (Veteriner)ViewBag.Veteriner; }
+<div class="d-flex justify-content-between mb-3"><h2>@vet.AdSoyad - Müsaitlik Saatleri</h2>
+    <div><a class="btn btn-success" asp-action="Create" asp-route-veterinerId="@vet.Id">Yeni Aralık</a>
+    <a class="btn btn-secondary" asp-controller="Veterinerler" asp-action="Index">Geri</a></div></div>
+<table class="table table-striped bg-white align-middle">
+    <thead><tr><th>Gün</th><th>Saat Aralığı</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr><td>@TrFormat.GunAdi(m.Gun)</td><td>@m.Baslangic.ToString("HH:mm") - @m.Bitis.ToString("HH:mm")</td>
+            <td class="text-end"><form asp-action="Delete" asp-route-id="@m.Id" method="post" onsubmit="return confirm('Silinsin mi?');"><button class="btn btn-sm btn-outline-danger">Sil</button></form></td></tr>
+    }
+    @if (Model.Count == 0) { <tr><td colspan="3" class="text-muted">Henüz müsaitlik tanımlanmadı.</td></tr> }
+    </tbody>
+</table>

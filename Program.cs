@@ -54,6 +54,11 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddControllersWithViews(o =>
     o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
 
+// MCP sunucusu (resmi C# SDK)
+builder.Services.AddMcpServer()
+    .WithHttpTransport(o => o.Stateless = true)
+    .WithTools<VetTools>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -70,6 +75,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapMcp("/mcp").RequireAuthorization("McpPolicy");
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

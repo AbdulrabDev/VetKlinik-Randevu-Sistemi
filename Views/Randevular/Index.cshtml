@@ -1,0 +1,17 @@
+@model List<RandevuDto>
+@{ ViewData["Title"] = "Randevular"; var yeniYapabilir = User.IsInRole("Uye") || User.IsInRole("Admin"); }
+<div class="d-flex justify-content-between mb-3"><h2>Randevular</h2>
+    @if (yeniYapabilir) { <a class="btn btn-success" asp-action="Create">Yeni Randevu</a> }</div>
+<table class="table table-striped bg-white align-middle">
+    <thead><tr><th>Tarih / Saat</th><th>Hayvan</th><th>Hizmet</th><th>Veteriner</th><th>Süre</th><th>Ücret</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr><td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td><td>@r.Hayvan</td><td>@r.Hizmet</td><td>@r.Veteriner</td>
+            <td>@r.SureDakika dk</td><td>@r.Ucret.ToString("N2") TL</td>
+            <td><span class="badge text-bg-@TrFormat.DurumRenk(r.Durum)">@TrFormat.DurumAdi(r.Durum)</span></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-success" asp-action="Detay" asp-route-id="@r.Id">Detay</a></td></tr>
+    }
+    @if (Model.Count == 0) { <tr><td colspan="8" class="text-muted">Randevu bulunamadı.</td></tr> }
+    </tbody>
+</table>

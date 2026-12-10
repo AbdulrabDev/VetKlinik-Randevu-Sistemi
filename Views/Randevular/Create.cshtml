@@ -1,0 +1,25 @@
+@model RandevuFormVm
+@{ ViewData["Title"] = "Yeni Randevu"; }
+<h2>Yeni Randevu</h2>
+<form asp-action="Create" method="post" class="col-md-8">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="EvcilHayvanId" class="form-label"></label>
+            <select asp-for="EvcilHayvanId" asp-items="ViewBag.Hayvanlar" class="form-select"><option value="">Seçiniz</option></select></div>
+        <div class="col-md-6 mb-3"><label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" asp-items="ViewBag.Hizmetler" class="form-select"><option value="">Seçiniz</option></select></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Tarih</label>
+        <input type="date" id="tarih" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+    <div class="mb-3"><label class="form-label">Uygun saat ve veteriner (birini seçin)</label>
+        <div id="slotlar"><div class="text-muted">Hizmet ve tarih seçin.</div></div></div>
+    <input type="hidden" name="VeterinerId" id="VeterinerId" />
+    <input type="hidden" name="Baslangic" id="Baslangic" />
+    <div id="secimOzet" class="alert alert-success d-none"></div>
+    <button class="btn btn-success" id="gonder" disabled>Randevu Al</button>
+    <a class="btn btn-secondary" asp-action="Index">Vazgeç</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/randevu.js"></script>
+}

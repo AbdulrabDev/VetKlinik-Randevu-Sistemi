@@ -1,0 +1,17 @@
+@model RandevuDto
+@{ ViewData["Title"] = "Randevuyu Değiştir"; }
+<h2>Randevuyu Değiştir</h2>
+<p class="text-muted"><strong>@Model.Hayvan</strong> için <strong>@Model.Hizmet</strong> randevusu. Yeni bir veteriner/saat seçebilirsiniz.</p>
+<form asp-action="Edit" method="post" class="col-md-8">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" id="HizmetId" value="@Model.HizmetId" />
+    <div class="mb-3"><label class="form-label">Tarih</label>
+        <input type="date" id="tarih" class="form-control" value="@Model.Baslangic.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+    <div class="mb-3"><label class="form-label">Uygun saat ve veteriner</label><div id="slotlar"></div></div>
+    <input type="hidden" name="VeterinerId" id="VeterinerId" />
+    <input type="hidden" name="Baslangic" id="Baslangic" />
+    <div id="secimOzet" class="alert alert-success d-none"></div>
+    <button class="btn btn-success" id="gonder" disabled>Kaydet</button>
+    <a class="btn btn-secondary" asp-action="Detay" asp-route-id="@Model.Id">Vazgeç</a>
+</form>
+@section Scripts { <script src="~/js/randevu.js"></script> }

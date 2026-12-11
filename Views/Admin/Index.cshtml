@@ -1,0 +1,41 @@
+@model AdminVm
+@{ ViewData["Title"] = "Yönetim Paneli"; }
+<h2>Yönetim Paneli</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md"><a class="text-decoration-none" asp-controller="Klinikler" asp-action="Index"><div class="card text-center shadow-sm"><div class="card-body"><div class="fs-2 text-success">@Model.KlinikSayisi</div><div class="text-muted">Klinik</div></div></div></a></div>
+    <div class="col-6 col-md"><a class="text-decoration-none" asp-controller="Hizmetler" asp-action="Index"><div class="card text-center shadow-sm"><div class="card-body"><div class="fs-2 text-success">@Model.HizmetSayisi</div><div class="text-muted">Hizmet</div></div></div></a></div>
+    <div class="col-6 col-md"><a class="text-decoration-none" asp-controller="Veterinerler" asp-action="Index"><div class="card text-center shadow-sm"><div class="card-body"><div class="fs-2 text-success">@Model.VeterinerSayisi</div><div class="text-muted">Veteriner</div></div></div></a></div>
+    <div class="col-6 col-md"><a class="text-decoration-none" asp-controller="EvcilHayvanlar" asp-action="Index"><div class="card text-center shadow-sm"><div class="card-body"><div class="fs-2 text-success">@Model.HayvanSayisi</div><div class="text-muted">Evcil Hayvan</div></div></div></a></div>
+    <div class="col-6 col-md"><div class="card text-center shadow-sm"><div class="card-body"><div class="fs-2 text-success">@Model.UyeSayisi</div><div class="text-muted">Üye</div></div></div></div>
+</div>
+
+<h4>Onay Bekleyen Randevular (@Model.Bekleyenler.Count)</h4>
+@if (Model.Bekleyenler.Count == 0) { <p class="text-muted">Bekleyen randevu yok.</p> }
+else
+{
+    <table class="table table-sm bg-white">
+        <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Veteriner</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var r in Model.Bekleyenler)
+        {
+            <tr><td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td><td>@r.Hayvan</td><td>@r.Hizmet</td><td>@r.Veteriner</td>
+                <td><a class="btn btn-sm btn-outline-success" asp-controller="Randevular" asp-action="Detay" asp-route-id="@r.Id">İncele</a></td></tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h4 class="mt-4">Hizmet Bazlı Ciro</h4>
+<table class="table table-sm bg-white">
+    <thead><tr><th>Hizmet</th><th>Randevu Sayısı</th><th>Ciro (TL)</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Rapor) { <tr><td>@r.Hizmet</td><td>@r.RandevuSayisi</td><td>@r.Ciro.ToString("N2")</td></tr> }
+    @if (Model.Rapor.Count == 0) { <tr><td colspan="3" class="text-muted">Henüz onaylanmış randevu yok.</td></tr> }
+    </tbody>
+</table>
+
+<h4 class="mt-4">Kullanıcılar</h4>
+<table class="table table-sm bg-white">
+    <thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Roller</th></tr></thead>
+    <tbody>@foreach (var k in Model.Kullanicilar) { <tr><td>@k.AdSoyad</td><td>@k.Email</td><td>@k.Roller</td></tr> }</tbody>
+</table>

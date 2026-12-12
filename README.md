@@ -2,7 +2,7 @@
 
 - **Öğrenci 1:** `B221200563` - Abdulrab Abdulrab
 - **Öğrenci 2:** `B231200553` - Beyan Srouji
-- **Ders Grubu:** `DERS GRUBU` - A 
+- **Ders Grubu:** `A`
 - **GitHub:** https://github.com/AbdulrabDev/VetKlinik-Randevu-Sistemi
 
 ## 1. Proje Tanıtımı

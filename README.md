@@ -126,7 +126,11 @@ erDiagram
 
 ## 4. Ekran Görüntüleri
 
-<!-- TODO: dosyaları docs/screenshots/ içine koy ve aşağıdaki gibi ekle: ![Ana sayfa](docs/screenshots/01-anasayfa.png) -->
+![Evcil hayvanlar](docs/screenshots/Hayvanlar.png)
+![Yeni hayvan](docs/screenshots/hayvan-ekle.png)
+![Aşı kayıtları](docs/screenshots/asi-kayitlari.png)
+![Yetki kontrolü (404)](docs/screenshots/yetki-404.png)
+![Randevular](docs/screenshots/randevular.png)
 
 Eklenecek ekran görüntüleri: ana sayfa, giriş/kayıt, admin paneli, klinik/hizmet/veteriner/müsaitlik CRUD, evcil hayvan + aşı kayıtları, randevu alma (çakışma uyarısıyla), randevu onay/red, muayene notu.
 
@@ -148,17 +152,14 @@ Kimlik doğrulama: tarayıcı oturumu (cookie) **veya** `Authorization: Bearer <
 **Örnek istek / cevap**
 
 ```http
-GET /api/evcilhayvanlar/1/asi-gecmisi
+GET /api/veterinerler
 ```
 ```json
-{
-  "hayvanId": 1,
-  "hayvanAdi": "Pamuk",
-  "gecmis": [ { "id": 1, "asiAdi": "Karma Aşı", "yapilmaTarihi": "2025-12-21T00:00:00", "sonrakiDozTarihi": "2026-12-11T00:00:00" } ],
-  "yaklasan": [ { "id": 1, "asiAdi": "Karma Aşı", "yapilmaTarihi": "2025-12-21T00:00:00", "sonrakiDozTarihi": "2026-12-11T00:00:00" } ]
-}
+[{"id":1,"adSoyad":"Dr. Ayşe Demir","uzmanlik":"Küçük hayvan, dermatoloji","klinik":"Pati Veteriner Kliniği","hizmetler":["Muayene","Aşı","Tıraş ve Bakım"]},
+ {"id":2,"adSoyad":"Dr. Mehmet Kaya","uzmanlik":"Egzotik hayvan, cerrahi","klinik":"Pati Veteriner Kliniği","hizmetler":["Muayene","Aşı","Kısırlaştırma","Diş Temizliği"]}]
 ```
-> Gerçek çıktını kendi çalıştırmandan yapıştır.
+
+![API yanıtı](docs/screenshots/api.png)
 
 ## 6. MCP Sunucusu
 
@@ -178,4 +179,24 @@ npx @modelcontextprotocol/inspector
 ```
 Transport: *Streamable HTTP*, URL: `http://localhost:5080/mcp`, Header: `Authorization: Bearer <anahtar>`.
 
-> MCP istemcisinden araç çağrısının ekran görüntüsünü buraya ekle.
+**MCP Inspector ekran görüntüleri**
+
+Bağlantı:
+
+![MCP bağlantısı](docs/screenshots/mcp-connected.png)
+
+`asi_takvimi(hayvanAdi="Pamuk")` (solda 5 aracın listesi görünür):
+
+![asi_takvimi](docs/screenshots/asi_takvimi.png)
+
+`uygun_saatler(hizmetId=1, tarih="2026-12-14")`:
+
+![uygun_saatler](docs/screenshots/mcp-uygun-saatler.png)
+
+`randevu_olustur(...)` (veri yazar, "Bekliyor" durumunda randevu oluşturur):
+
+![randevu_olustur](docs/screenshots/mcp-randevu-olustur.png)
+
+Çakışma durumunda neden açıklanır:
+
+![çakışma](docs/screenshots/mcp-cakisma.png)
